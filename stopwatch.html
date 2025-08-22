@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stopwatch</title>
+<style>
+    body {
+        font-family: 'Courier New', monospace;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #fff;
+        text-align: center;
+        padding: 50px;
+        margin: 0;
+    }
+    .container {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 0 20px rgba(0,255,255,0.3);
+        display: inline-block;
+    }
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+        color: #00eaff;
+        
+        text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff;
+    }
+    .stopwatch {
+        font-size: 3em;
+        margin-bottom: 30px;
+        letter-spacing: 2px;
+        color: #fff;
+        text-shadow: 0 0 15px cyan, 0 0 25px blue;
+    }
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px #00eaff;
+    }
+    button.start { background: #27ae60; color: white; }
+    button.pause { background: #f39c12; color: white; }
+    button.reset { background: #e74c3c; color: white; }
+    button.lap { background: #3498db; color: white; }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+        max-height: 200px;
+        overflow-y: auto;
+    }
+    li {
+        background: rgba(0,0,0,0.5);
+        margin: 5px auto;
+        padding: 10px;
+        border-radius: 8px;
+        width: 220px;
+        font-size: 1.2em;
+        color: #00eaff;
+        text-shadow: 0 0 10px #00eaff;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⏱ Stylish Stopwatch</h1>
+    <div class="stopwatch" id="display">00:00:00</div>
+
+    <button class="start" onclick="startTimer()">Start</button>
+    <button class="pause" onclick="pauseTimer()">Pause</button>
+    <button class="reset" onclick="resetTimer()">Reset</button>
+    <button class="lap" onclick="lapTimer()">Lap</button>
+
+    <ul id="laps"></ul>
+</div>
+
+<script>
+let [hours, minutes, seconds] = [0, 0, 0];
+let timer = null;
+let isRunning = false;
+
+function updateDisplay() {
+    let h = hours < 10 ? "0" + hours : hours;
+    let m = minutes < 10 ? "0" + minutes : minutes;
+    let s = seconds < 10 ? "0" + seconds : seconds;
+   
+    document.getElementById("display").innerText = `${h}:${m}:${s}`;
+}
+
+function stopwatch() {
+    seconds++;
+    if (seconds == 60) {
+        seconds = 0;
+        minutes++;
+        if (minutes == 60) {
+            minutes = 0;
+            hours++;
+        }
+    }
+    updateDisplay();
+}
+
+function startTimer() {
+    if (!isRunning) {
+        timer = setInterval(stopwatch, 1000);
+        isRunning = true;
+    }
+}
+
+function pauseTimer() {
+    clearInterval(timer);
+    isRunning = false;
+}
+
+function resetTimer() {
+    clearInterval(timer);
+    [hours, minutes, seconds] = [0, 0, 0];
+    updateDisplay();
+    document.getElementById("laps").innerHTML = "";
+    isRunning = false;
+}
+
+function lapTimer() {
+    let lapTime = document.getElementById("display").innerText;
+    let lapItem = document.createElement("li");
+    lapItem.innerText = "Lap: " + lapTime;
+    document.getElementById("laps").appendChild(lapItem);
+}
+</script>
+
+</body>
+</html>
